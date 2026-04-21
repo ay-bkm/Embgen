@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Embroidery Vault - Pinterest SEO Generator (Dark Mode)</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-color: #121212;
+--container-bg: #1e1e1e;
+--text-color: #e0e0e0;
+--text-muted: #a0a0a0;
+--primary-color: #ff80ab;
+--primary-hover: #ff4081;
+--secondary-color: #00e5ff;
+--input-bg: #2d2d2d;
+--border-color: #333;
+--success-color: #00c853;
+}
+body {
+font-family: 'Quicksand', sans-serif;
+background-color: var(--bg-color);
+color: var(--text-color);
+margin: 0;
+padding: 40px 20px;
+background-image: radial-gradient(#2a2a2a 10%, transparent 10%);
+background-position: 0 0;
+background-size: 30px 30px;
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+background: var(--container-bg);
+padding: 40px;
+border-radius: 20px;
+box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+border: 1px solid var(--border-color);
+}
+h1 {
+text-align: center;
+color: var(--primary-color);
+font-size: 2.5em;
+margin-bottom: 10px;
+text-transform: uppercase;
+letter-spacing: 1px;
+text-shadow: 0 0 10px rgba(255,128,171,0.3);
+}
+p.subtitle {
+text-align: center;
+color: var(--text-muted);
+margin-bottom: 30px;
+font-size: 1.1em;
+}
+.controls-wrapper {
+background: var(--input-bg);
+padding: 25px;
+border-radius: 15px;
+border: 1px solid var(--border-color);
+margin-bottom: 30px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 20px;
+}
+.controls {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 20px;
+flex-wrap: wrap;
+}
+label { color: var(--secondary-color); font-weight: bold; }
+.controls input {
+padding: 12px 20px;
+border: 2px solid var(--border-color);
+background-color: #1a1a1a;
+border-radius: 50px;
+width: 120px;
+text-align: center;
+font-size: 1.1em;
+font-family: inherit;
+font-weight: bold;
+color: var(--primary-color);
+outline: none;
+transition: all 0.3s;
+}
+.controls input:focus {
+border-color: var(--primary-color);
+box-shadow: 0 0 8px rgba(255,128,171,0.4);
+}
+button {
+cursor: pointer;
+font-family: inherit;
+transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+border: none;
+}
+button.generate-btn {
+background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
+color: #121212;
+padding: 12px 40px;
+font-size: 1.1em;
+font-weight: bold;
+border-radius: 50px;
+box-shadow: 0 4px 15px rgba(255,64,129,0.3);
+}
+button.generate-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(255,64,129,0.5);
+}
+button.master-copy-btn {
+background: #333;
+color: var(--secondary-color);
+padding: 12px 30px;
+font-size: 1em;
+border-radius: 10px;
+font-weight: bold;
+border: 1px solid var(--secondary-color);
+display: flex;
+align-items: center;
+gap: 8px;
+}
+button.master-copy-btn:hover { background: var(--secondary-color); color: #121212; }
+.status {
+text-align: center;
+margin-top: 10px;
+color: var(--primary-color);
+font-weight: bold;
+min-height: 24px;
+}
+.output-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 30px;
+margin-top: 20px;
+}
+.output-box {
+background: #1a1a1a;
+border: 1px solid var(--border-color);
+border-radius: 15px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.output-header {
+background: #252525;
+padding: 15px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid var(--border-color);
+}
+.output-header h2 { margin: 0; color: var(--text-color); font-size: 1.2em; }
+.copy-btn {
+background: transparent;
+color: var(--secondary-color);
+border: 1px solid var(--secondary-color);
+padding: 6px 15px;
+font-weight: bold;
+border-radius: 20px;
+font-size: 0.9em;
+}
+.copy-btn:hover { background: var(--secondary-color); color: #121212; }
+pre {
+padding: 20px;
+margin: 0;
+white-space: pre-wrap;
+font-family: 'Consolas', monospace;
+font-size: 13px;
+color: #ccc;
+height: 500px;
+overflow-y: auto;
+background: #151515;
+}
+pre::-webkit-scrollbar { width: 10px; }
+pre::-webkit-scrollbar-track { background: #1a1a1a; }
+pre::-webkit-scrollbar-thumb { background: #444; border-radius: 5px; border: 2px solid #1a1a1a; }
+pre::-webkit-scrollbar-thumb:hover { background: var(--primary-color); }
+@media (max-width: 768px) { .output-container { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🪡 The Infinite Embroidery Vault Generator</h1>
+<p class="subtitle">Pinterest SEO Edition • Generate keyword-rich titles & descriptions for your 2,500+ Embroidery Pattern Bundle.</p>
+<div class="controls-wrapper">
+<div class="controls">
+<label for="quantity">Quantity:</label>
+<input type="number" id="quantity" value="100" min="1">
+<button id="generateBtn" class="generate-btn">✨ Generate Content</button>
+</div>
+<button id="copy-all-sheets" class="master-copy-btn">📋 Copy All (Excel/Sheets Format)</button>
+<div id="status" class="status"></div>
+</div>
+<div class="output-container">
+<div class="output-box">
+<div class="output-header">
+<h2>Generated Titles</h2>
+<button class="copy-btn" id="copy-titles">Copy Titles</button>
+</div>
+<pre id="titles-output">Ready to generate...</pre>
+</div>
+<div class="output-box">
+<div class="output-header">
+<h2>Generated Descriptions</h2>
+<button class="copy-btn" id="copy-descriptions">Copy Descriptions</button>
+</div>
+<pre id="descriptions-output">Ready to generate...</pre>
+</div>
+</div>
+</div>
+
+<script>
+// ==========================================
+// 🪡 PINTEREST SEO DATA DICTIONARIES v1.0
+// Embroidery Edition — paid bundle only
+// ==========================================
+
+const powerWords = [
+  'Viral','Trending','Ultimate','Infinite','Secret','Best-Selling','Kawaii','Aesthetic',
+  'Hand-Stitched','Quick','Instant','Detailed','Beginner-Friendly','Easy','Pro','Master',
+  'Massive','Giant','Tiny','Micro','Heirloom','Modern','Boho','Farmhouse','Whimsical',
+  'Magical','Cottagecore','Giftable','Step-by-Step','Photo-Tutorial','Printable',
+  'Budget-Friendly','Cute','Adorable','Cozy','Satisfying','Relaxing','Therapeutic',
+  'Seasonal','Holiday','Handmade','DIY','Creative','Unique','Colorful','Pastel',
+  'Rainbow','Minimalist','Boho-Chic','Retro','Y2K','Dark-Academia','Fairy-Tale',
+  'Fantasy','Nursery-Ready','Baby-Safe','Floral','Nature-Inspired','Vintage','Folk-Art',
+  'Geometric','Abstract','Monogram','Rustic','Elegant','Delicate','Bold','Textured'
+];
+
+const embroiderySubjects = [
+  'Hand Embroidery Pattern','Embroidery Hoop Art','Cross Stitch Pattern',
+  'Crewel Embroidery Pattern','Needlepoint Pattern','Satin Stitch Pattern',
+  'Floral Embroidery Pattern','Rose Embroidery Design','Wildflower Embroidery',
+  'Botanical Embroidery Pattern','Leaf Embroidery Design','Mushroom Embroidery',
+  'Sunflower Embroidery Pattern','Lavender Embroidery Design','Daisy Embroidery',
+  'Butterfly Embroidery Pattern','Bird Embroidery Design','Bee Embroidery Pattern',
+  'Fox Embroidery Pattern','Rabbit Embroidery Design','Cat Embroidery Pattern',
+  'Dog Embroidery Design','Deer Embroidery Pattern','Owl Embroidery Design',
+  'Cottage Embroidery Pattern','Landscape Embroidery Design','Mountain Embroidery',
+  'Moon and Stars Embroidery','Celestial Embroidery Pattern','Sun Embroidery Design',
+  'Strawberry Embroidery Pattern','Cherries Embroidery Design','Fruit Embroidery',
+  'Pumpkin Embroidery Pattern','Snowflake Embroidery Design','Christmas Embroidery',
+  'Heart Embroidery Pattern','Monogram Embroidery Design','Letter Embroidery',
+  'Portrait Embroidery Pattern','Face Embroidery Design','Figure Embroidery',
+  'Abstract Embroidery Pattern','Geometric Embroidery Design','Modern Embroidery',
+  'Folk Art Embroidery Pattern','Mexican Embroidery Design','Scandinavian Embroidery',
+  'Japanese Embroidery Pattern','Boho Embroidery Design','Vintage Embroidery'
+];
+
+const bundleSubjects = [
+  'Embroidery Pattern Bundle','Embroidery PDF Collection','Hand Embroidery Set',
+  'Cross Stitch Bundle','Embroidery Hoop Art Pack','Beginner Embroidery Kit Guide',
+  'Embroidery Stitch Sampler','Embroidery Template Bundle','Printable Embroidery Patterns',
+  'Embroidery Design Library','Modern Embroidery Collection','Floral Embroidery Bundle',
+  'Botanical Embroidery Set','Nature Embroidery Pack','Seasonal Embroidery Bundle',
+  'Holiday Embroidery Collection','Nursery Embroidery Patterns','Baby Embroidery Designs',
+  'Wearable Embroidery Patterns','Embroidery for Clothing','Denim Embroidery Designs',
+  'Tote Bag Embroidery Patterns','Pillow Embroidery Designs','Home Decor Embroidery Bundle',
+  'Embroidery Gift Ideas','Market Embroidery Sellers Pack','Etsy Embroidery Bundle',
+  'Embroidery Stitch Guide PDF','Color Guide Embroidery Bundle','Thread Chart Embroidery Pack'
+];
+
+const subjects = [...embroiderySubjects, ...bundleSubjects];
+
+const skillLevels = [
+  'Beginners','Complete Beginners','First-Time Embroiderers','Absolute Beginners',
+  'Intermediate Embroiderers','Advanced Needleworkers','All Skill Levels',
+  'Visual Learners','Kids and Teens','Hobbyists'
+];
+
+const audiences = [
+  'Beginners','Market Sellers','Etsy Sellers','Embroidery Addicts','Visual Learners',
+  'Gift Makers','Teens','Moms','Grandmas','Trend Setters','Small Business Owners',
+  'Craft Fair Vendors','DIY Lovers','Thread Lovers','Stay-at-Home Moms',
+  'New Crafters','Hobby Embroiderers','Professional Makers','Handmade Business Owners',
+  'Creative Entrepreneurs','Fiber Artists','Needlework Enthusiasts','Textile Artists',
+  'Hoop Art Lovers','Fashion Embroiderers','Home Decor Crafters'
+];
+
+const benefits = [
+  'Instant Download','No ZIP Files','Cloud Access','Lifetime Access','2500+ Files',
+  'All Skill Levels','Photo Tutorials Included','Step-by-Step Instructions',
+  'Printable PDF','Mobile Ready','Works on iPhone','Works on iPad','Tablet Friendly',
+  'Sell Your Makes','Commercial Use Allowed','Best Value on Pinterest',
+  '95% OFF Today','Embroidery Library Forever','No Monthly Fees','One-Time Payment',
+  'Organized Folders','Searchable Library','2500+ Patterns Inside',
+  'Pattern Updates Included','Start Today','Digital Download',
+  'No Waiting','Less Than $0.01 Per Pattern','One Dashboard for Everything',
+  'Includes Stitch Guides','Thread Color Charts Included'
+];
+
+const seasonal = [
+  'Christmas Gift','Valentine Gift','Easter Gift','Mother\'s Day Gift',
+  'Baby Shower Gift','Birthday Gift','Holiday Gift','Fall Decor',
+  'Winter Embroidery','Spring Embroidery','Summer Embroidery','Halloween Embroidery',
+  'Christmas Embroidery','Thanksgiving Decor','New Year Craft','Anniversary Gift'
+];
+
+const hooks = [
+  'Stop scrolling — this is the only embroidery bundle you will ever need.',
+  'Every embroidery pattern you could dream of, in one lifetime vault.',
+  'Never buy another embroidery pattern again — get 2,500+ right now.',
+  'The hand embroidery library that needleworkers on Pinterest are obsessed with.',
+  'Imagine having instant access to 2,500+ patterns on your phone.',
+  'Craft fair prep just got 100x easier with this embroidery pattern vault.',
+  'This is how beginners go from zero to selling hoop art on Etsy.',
+  'No ZIP files. No waiting. Just 2,500+ patterns ready to open.',
+  'The embroidery library that pays for itself after your first craft fair sale.',
+  'Make trending embroidery hoop art with patterns already inside.',
+  'Struggling to find beautiful embroidery patterns? Your search ends here.',
+  'Every floral design, botanical motif, and cross stitch — one vault.',
+  'Embroidery beginners are obsessed with this step-by-step pattern bundle.',
+  'From delicate floral hoops to bold geometric designs — it is all here.',
+  'The embroidery library that Etsy sellers use to dominate their shops.',
+  'Get 2,500+ hand embroidery and cross stitch patterns for less than a cup of coffee.',
+  'One purchase. Lifetime access. 2,500+ patterns at your fingertips.',
+  'Perfect for beginners who want to make and sell handmade embroidery gifts.',
+  'Why search Pinterest every time when you can own the whole library?',
+  'This viral embroidery vault has everything — from florals to wearables.',
+  'Embroider something beautiful today — patterns open instantly on your phone.',
+  'Moms, grandmas, and Etsy sellers are loving this embroidery pattern bundle.',
+  'The most complete hand embroidery and cross stitch pattern collection online.',
+  'Download once. Stitch forever. Your next project is already inside.',
+  'Rated the best embroidery bundle for beginners who want to sell their makes.'
+];
+
+const features = [
+  '2,500+ unique hand embroidery and cross stitch patterns included',
+  'Unzipped files — open any pattern directly on your phone',
+  'Includes florals, botanicals, animals, home decor, and wearable designs',
+  'From quick 30-minute hoops to detailed heirloom samplers',
+  'Detailed photo instructions — perfect for visual learners',
+  'Lifetime cloud library access — no expiry, no subscriptions',
+  'Less than $0.01 per pattern inside the vault',
+  'Organized folders for easy browsing by category',
+  'Commercial use allowed — sell everything you make from these patterns',
+  'Floral embroidery, botanical motifs, and nature designs included',
+  'Cross stitch, crewel, needlepoint, and satin stitch patterns',
+  'Trending wearables: denim jackets, tote bags, shirts, and hats',
+  'Baby and nursery patterns safe for newborns and toddlers',
+  'Seasonal patterns: Christmas, Halloween, Easter, Valentine\'s Day',
+  'Step-by-step beginner patterns with clear photo tutorials',
+  'Advanced patterns for experienced needleworkers who want a challenge',
+  'Stitch guides and thread color charts included',
+  'Market-ready designs — perfect for craft fairs and Etsy shops',
+  'Instant PDF download — no waiting, start stitching now',
+  'Works on any device: phone, tablet, laptop, or printed at home',
+  'No subscription needed — pay once, access forever',
+  'Embroidery hoop art, framed designs, and holiday decoration patterns',
+  'Modern geometric and abstract embroidery for every skill level',
+  'Trending motifs: mushrooms, wildflowers, celestial, cottagecore, boho'
+];
+
+const ctas = [
+  'Save this pin and click to unlock lifetime access now!',
+  'Click to get instant download access today!',
+  'Tap to view the full pattern library and grab yours!',
+  'Save this pin — you will want to come back to it!',
+  'Get your lifetime vault access before the sale ends.',
+  'Click now and start stitching in under 2 minutes!',
+  'Join thousands of happy embroiderers — download yours today.',
+  'Grab the bundle and make your first pattern tonight!',
+  'Limited sale price — click to lock in your discount now.',
+  'Pin this, then click to download your 2,500+ patterns!',
+  'Click to see everything included in the vault!',
+  'Get access now and never run out of embroidery inspiration.',
+  'The perfect investment for your handmade business — click to download.',
+  'Start your craft fair season today — click to get the vault.',
+  'Tap to download — your next favorite pattern is already inside!'
+];
+
+const hashtags = [
+  '#embroidery','#handembroidery','#embroiderypattern','#embroiderylove',
+  '#crossstitch','#needlework','#hoopart','#embroideryart','#stitching',
+  '#embroiderydesign','#handstitched','#needlepoint','#crewelembroidery',
+  '#embroideryinspiration','#embroiderylife','#modernneedlework',
+  '#botanicalembroidery','#floralembroidery','#embroideryflowers',
+  '#embroiderybegginer','#beginnerembroidery','#easycrossstitch',
+  '#embroideryhooplife','#hoopartist','#embroideredstiches',
+  '#diyembroidery','#handmade','#craftfairprep','#etsyseller',
+  '#embroideryetsy','#handmadegift','#embroiderygift',
+  '#cottagecore','#aestheticembroidery','#bohoemb','#vintageneedlework',
+  '#christmasembroidery','#halloweenembroidery','#valentineembroidery',
+  '#babyembroidery','#nurserycraft','#babyshowergift','#embroiderbusiness',
+  '#fiberart','#textileart','#needleworker','#stitchalong',
+  '#embroiderypatternbundle','#instantdownload','#digitaldownload',
+  '#embroiderpdf','#crossstitchpdf','#embroiderytutorial',
+  '#denimsembroidery','#wearableembroidery','#embroideredjacket',
+  '#embroideredtote','#modernembroidery','#geometricembroidery',
+  '#makersofinstagram','#handmadebusiness','#etsyshop','#craftfair',
+  '#yarnaddict','#embroiderythread','#dmcfloss','#crossstitchlove',
+  '#mushroombroidery','#wildflowerembroidery','#celestialembroidery'
+];
+
+// ==========================================
+// ⚙️ GENERATORS
+// ==========================================
+const getRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+const getHashtags = (count = 6) => {
+  const h = new Set();
+  while (h.size < count) h.add(getRandom(hashtags));
+  return Array.from(h).join(' ');
+};
+
+function createTitle() {
+  const pw = getRandom(powerWords);
+  const sub = getRandom(subjects);
+  const embsub = getRandom(embroiderySubjects);
+  const bundlesub = getRandom(bundleSubjects);
+  const ben = getRandom(benefits);
+  const aud = getRandom(audiences);
+  const skill = getRandom(skillLevels);
+  const seas = getRandom(seasonal);
+
+  const templates = [
+    () => `2500+ ${pw} Embroidery Patterns - ${ben} | For ${aud}`,
+    () => `The Infinite Embroidery Vault: 2500+ ${pw} Patterns - ${ben}`,
+    () => `Lifetime Access: ${pw} ${sub} Bundle for ${aud}`,
+    () => `Unlock 2500+ ${pw} ${sub} - ${ben}`,
+    () => `Mega Embroidery Bundle: 2500+ ${pw} Patterns for ${aud}`,
+    () => `${pw} Hand Embroidery Vault - ${ben} - ${skill}`,
+    () => `${pw} Pattern Bundle: ${bundlesub} + Cross Stitch - ${ben}`,
+    () => `2500+ ${pw} Embroidery Patterns: ${sub} & More - ${ben}`,
+    () => `${pw} ${embsub} - Instant PDF for ${skill}`,
+    () => `Cute ${pw} ${embsub} - Step-by-Step PDF Included`,
+    () => `Easy ${embsub} - ${ben} - ${skill}`,
+    () => `${pw} ${embsub} Tutorial - 2500+ Patterns in One Vault`,
+    () => `How to Stitch a ${embsub} - ${pw} Bundle, ${ben}`,
+    () => `${embsub} PDF Pattern - ${pw} & ${ben}`,
+    () => `${pw} ${embsub} - Instant Download Pattern Vault`,
+    () => `${pw} ${embsub} Design - Commercial Use Allowed`,
+    () => `${pw} ${bundlesub} - PDF Pattern for ${skill}`,
+    () => `Easy ${pw} ${bundlesub} - Step-by-Step for ${skill}`,
+    () => `${pw} ${bundlesub} Tutorial - Pattern Bundle, ${ben}`,
+    () => `How to Embroider: ${bundlesub} - ${pw} PDF Guide`,
+    () => `${bundlesub} PDF - ${pw} & ${ben} for ${aud}`,
+    () => `Best ${pw} ${bundlesub} - Sell Your Makes on Etsy`,
+    () => `${pw} ${bundlesub} for ${seas} - Instant PDF Download`,
+    () => `${pw} ${seas} Embroidery Idea - ${sub} Pattern Inside`,
+    () => `Handmade ${seas} Gift: ${pw} ${sub} Embroidery Pattern`,
+    () => `Embroider a ${seas} Gift for ${aud} - ${pw} ${sub} Pattern`,
+    () => `Sell at Craft Fairs: 2500+ ${pw} Embroidery Patterns - ${ben}`,
+    () => `Etsy Sellers: ${pw} Embroidery & Cross Stitch Bundle - ${ben}`,
+    () => `Start Your Embroidery Business: ${pw} Pattern Vault - ${ben}`,
+    () => `Make Money Embroidering: ${pw} Pattern Bundle for ${aud}`,
+  ];
+
+  let title = getRandom(templates)();
+  if (title.length > 100) title = title.substring(0, 97) + '...';
+  return title;
+}
+
+function createDescription() {
+  const hook = getRandom(hooks);
+  const sub1 = getRandom(subjects);
+  const sub2 = getRandom(embroiderySubjects);
+  const aud = getRandom(audiences);
+  const pw1 = getRandom(powerWords);
+  const pw2 = getRandom(powerWords);
+  const feat1 = getRandom(features);
+  const feat2 = getRandom(features);
+  const feat3 = getRandom(features);
+  const cta = getRandom(ctas);
+  const tags = getHashtags(7);
+  const ben = getRandom(benefits);
+  const seas = getRandom(seasonal);
+
+  const style = Math.floor(Math.random() * 3);
+
+  if (style === 0) {
+    return `${hook}
+✨ Inside this ${pw1} embroidery & cross stitch pattern vault:
+• ${feat1}
+• ${feat2}
+• ${feat3}
+Whether you need a ${pw2} ${sub1} or a ${sub2} for ${seas}, it is all inside. Perfect for ${aud}. ${ben}.
+${cta}
+${tags}`;
+  }
+
+  if (style === 1) {
+    return `${hook} This ${pw1} bundle has everything — ${sub1} patterns, ${sub2} tutorials, and 2,500+ more ideas for ${aud}.
+💡 ${feat1}. ${feat2}.
+From ${pw2} floral embroidery for beginners to ${seas} gift ideas, you will never run out of inspiration. ${ben}.
+${cta}
+${tags}`;
+  }
+
+  return `Embroidery patterns | ${pw1} cross stitch patterns | ${sub1} PDF | ${sub2} tutorial for beginners | ${seas} embroidery gift ideas | patterns for ${aud}.
+🪡 ${hook}
+${feat1}. ${feat2}. ${feat3}.
+${ben} — ${cta}
+${tags}`;
+}
+
+// ==========================================
+// 🔧 UTILITIES & EVENT LISTENERS
+// ==========================================
+let generatedTitles = [];
+let generatedDescriptions = [];
+
+function showCopyFeedback(button) {
+  const originalText = button.textContent;
+  button.textContent = 'Copied! ✅';
+  button.style.backgroundColor = 'var(--success-color)';
+  button.style.color = '#fff';
+  button.style.borderColor = 'var(--success-color)';
+  setTimeout(() => {
+    button.textContent = originalText;
+    button.style.backgroundColor = '';
+    button.style.color = '';
+    button.style.borderColor = '';
+  }, 2000);
+}
+
+function generateUniqueItems(count, generatorFn) {
+  const items = [];
+  const seen = new Set();
+  let attempts = 0;
+  const maxAttempts = count * 80;
+  while (items.length < count && attempts < maxAttempts) {
+    const newItem = generatorFn();
+    const key = newItem.substring(0, 60);
+    if (!seen.has(key)) {
+      seen.add(key);
+      items.push(newItem);
+    }
+    attempts++;
+  }
+  return items;
+}
+
+document.getElementById('generateBtn').addEventListener('click', () => {
+  const quantity = parseInt(document.getElementById('quantity').value, 10);
+  const statusEl = document.getElementById('status');
+  if (isNaN(quantity) || quantity <= 0) {
+    statusEl.textContent = "⚠️ Please enter a number greater than 0.";
+    return;
+  }
+  statusEl.textContent = `🪡 Threading ${quantity} keyword-rich pins...`;
+  setTimeout(() => {
+    generatedTitles = generateUniqueItems(quantity, createTitle);
+    generatedDescriptions = generateUniqueItems(quantity, createDescription);
+    document.getElementById('titles-output').textContent = generatedTitles.join('\n');
+    document.getElementById('descriptions-output').textContent = generatedDescriptions.join('\n\n---\n\n');
+    statusEl.textContent = `✅ Done! ${generatedTitles.length} SEO-optimized pins generated.`;
+  }, 50);
+});
+
+document.getElementById('copy-titles').addEventListener('click', (e) => {
+  const text = document.getElementById('titles-output').textContent;
+  if (text && text !== 'Ready to generate...') {
+    navigator.clipboard.writeText(text).then(() => showCopyFeedback(e.target));
+  }
+});
+
+document.getElementById('copy-descriptions').addEventListener('click', (e) => {
+  const text = document.getElementById('descriptions-output').textContent;
+  if (text && text !== 'Ready to generate...') {
+    navigator.clipboard.writeText(text).then(() => showCopyFeedback(e.target));
+  }
+});
+
+document.getElementById('copy-all-sheets').addEventListener('click', (e) => {
+  if (generatedTitles.length === 0) {
+    alert("Generate content first!");
+    return;
+  }
+  const sheetData = generatedTitles.map((title, i) => {
+    const cleanDesc = generatedDescriptions[i]
+      ? generatedDescriptions[i].replace(/\n/g, ' ')
+      : '';
+    return `${title}\t${cleanDesc}`;
+  }).join('\n');
+  navigator.clipboard.writeText(sheetData).then(() => showCopyFeedback(e.target));
+});
+</script>
+</body>
+</html>
